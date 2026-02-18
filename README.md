@@ -1,4 +1,4 @@
-# My Last 10 Nights (Ramadan Planner)
+# My Last 10 Nights (Ramadan Planner) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 https://shaksphere.au/my-last-ten-nights/
 
