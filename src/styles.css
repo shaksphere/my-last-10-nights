@@ -1,0 +1,587 @@
+/* src/styles.css */
+
+/* Brand */
+:root {
+  --shak-purple: #3f2a6f;
+  --shak-purple-2: #720eec;
+  --shak-orange: #d98200;
+
+  --ink: #1f1633;
+  --muted: rgba(31, 22, 51, 0.7);
+
+  --surface: #ffffff;
+  --surface-2: #faf8ff;
+  --border: rgba(63, 42, 111, 0.16);
+
+  --radius: 18px;
+}
+
+/* Page background (subtle) */
+body {
+  background: linear-gradient(180deg, #ffffff 0%, #fbf9ff 100%);
+  color: var(--ink);
+}
+
+/* Hero section: purple header only, form is on white card */
+.sectionHero {
+  border-radius: var(--radius);
+  background: radial-gradient(1200px 500px at 40% 0%, rgba(91, 45, 189, 0.55) 0%, rgba(63, 42, 111, 1) 55%);
+  overflow: hidden;
+}
+
+.heroInner {
+  padding: 18px;
+}
+
+@media (min-width: 992px) {
+  .heroInner {
+    padding: 32px;
+  }
+}
+
+.sectionHero h2,
+.sectionHero .lead {
+  color: #fff;
+}
+
+.sectionHero .lead {
+  opacity: 0.92;
+}
+
+/* Divider inside hero */
+.heroDivider {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* The white card inside hero */
+.heroCard {
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--surface);
+}
+
+/* Bootstrap labels */
+.form-label {
+  color: var(--ink);
+}
+
+.form-text {
+  color: var(--muted);
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+  /* background: #fff; */
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: rgba(91, 45, 189, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(91, 45, 189, 0.18);
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 12px;
+}
+
+/* Buttons */
+.btn.btn-warning {
+  background: linear-gradient(180deg, #ffb74a 0%, var(--shak-orange) 100%);
+  border: none;
+  color: #2b1a52;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.btn.btn-warning:hover {
+  filter: brightness(0.98);
+}
+
+.btn.btn-outline-secondary {
+  border-radius: 999px;
+}
+
+/* Badges used in the hero */
+.badgeSoft {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.badgeOddSoft {
+  background: rgba(255, 183, 74, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 183, 74, 0.28);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* Card rounding */
+.card.shadow-sm {
+  border-radius: var(--radius);
+  /* border: solid 2px; */
+}
+
+/* Month grid (mobile-first) */
+.m10n-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.m10n-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* On larger screens, give more breathing room */
+@media (min-width: 768px) {
+  .m10n-week,
+  .m10n-grid {
+    gap: 8px;
+  }
+}
+
+.m10n-day {
+  min-height: 86px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 9px;
+  background: var(--surface);
+  box-shadow: 0 8px 20px rgba(31, 22, 51, 0.06);
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 6px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.m10n-day,
+.m10n-day * {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+/* Ramadan label: desktop shows "Ramadan day", mobile shows "Day" (no "Ra") */
+.m10n-ramadanLabel {
+  display: inline;
+}
+.m10n-ramadanLabelMobile {
+  display: none;
+}
+@media (max-width: 420px) {
+  .m10n-ramadanLabel {
+    display: none;
+  }
+  .m10n-ramadanLabelMobile {
+    display: inline;
+  }
+}
+
+/* Slightly taller on bigger screens */
+@media (min-width: 768px) {
+  .m10n-day {
+    min-height: 92px;
+    padding: 10px;
+  }
+}
+
+.m10n-outside {
+  background: var(--surface-2);
+  opacity: 0.65;
+}
+
+.m10n-inrange {
+  border-color: rgba(63, 42, 111, 0.22);
+}
+
+/* Table readability */
+.table thead th {
+  white-space: nowrap;
+}
+
+/* Last 10 nights */
+.l10-desc {
+  margin-bottom: 12px;
+}
+
+/* 2 rows x 5 columns on desktop (flex wrap) */
+.l10-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.l10-row {
+  flex: 0 0 calc(20% - 12px); /* 5 across */
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.l10-night {
+  font-weight: 700;
+}
+
+.l10-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.l10-dateLabel {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.l10-dateMain {
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+.l10-dateSub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.1;
+}
+
+.l10-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  max-width: 110px;
+  min-width: 0;
+}
+
+.l10-flags .badge {
+  font-size: 10px;
+  line-height: 1.1;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.l10-placeholder {
+  opacity: 0.35;
+}
+
+/* Month shell */
+.m10n-shell {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+@media (min-width: 768px) {
+  .m10n-shell {
+    padding: 12px;
+  }
+}
+
+.m10n-dayTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.m10n-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+  max-width: 70%;
+}
+
+.m10n-badges .badge {
+  font-size: 10px;
+  line-height: 1.1;
+  padding: 5px 7px;
+  white-space: nowrap;
+}
+
+.m10n-dayBody {
+  min-width: 0;
+}
+
+.m10n-dayBody .text-muted {
+  font-size: 11px;
+  line-height: 1.2;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.m10n-day {
+  background: #fff;
+  border-color: rgba(63, 42, 111, 0.18);
+}
+
+.m10n-outside {
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0.7;
+}
+
+.m10n-after {
+  opacity: 0.55;
+  background: var(--surface-2);
+}
+
+.evanesco {
+  display: none;
+}
+.mobile-users-text{
+  display: none;
+}
+
+.pdf-mode .card-body {
+  padding: 14px !important;
+}
+.pdf-mode .mb-4 {
+  margin-bottom: 12px !important;
+}
+.pdf-mode hr.my-4 {
+  margin: 12px 0 !important;
+}
+
+/* Make the month change obvious */
+/* .m10n-month2 {
+  background: #fbf9ff; 
+} */
+
+.m10n-month2.m10n-inrange {
+  border-color: rgba(63, 42, 111, 0.28);
+}
+
+/* Optional: a stronger visual difference */
+.m10n-grid .m10n-day.m10n-month2 {
+  box-shadow: 0 8px 20px rgba(31, 22, 51, 0.05);
+}
+
+/* Gregorian number downplayed */
+.m10n-greg {
+  font-weight: 700;
+  font-size: 13px;
+  opacity: 0.45;
+  line-height: 1;
+}
+
+/* Ramadan label more prominent */
+.m10n-ramadan {
+  font-size: 12px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.m10n-ramadanNum {
+  font-weight: 800;
+}
+
+.m10n-itikafStart {
+  border-width: 2px;
+}
+
+/* PDF capture only (html2canvas uses .pdf-mode wrapper) */
+.pdf-mode h1,
+.pdf-mode h2,
+.pdf-mode h3,
+.pdf-mode p,
+.pdf-mode .text-muted {
+  white-space: normal !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  line-height: 1.35 !important;
+}
+.extra-small{
+  font-size: 0.8rem;
+}
+/* Mobile tweaks */
+@media (max-width: 576px) {
+  .mobile-users-text{
+  display: block;
+}
+  /* Last 10 nights stack on mobile */
+  .l10-row {
+    flex: 0 0 100%;
+  }
+
+  /* Month view: allow horizontal scroll instead of crushing cells */
+  .m10n-shell {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .m10n-week,
+  .m10n-grid {
+    min-width: 720px; /* lets the grid breathe, user scrolls */
+  }
+
+  .m10n-badges .badge {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+
+  .m10n-ramadan {
+    font-size: 11px;
+  }
+}
+
+/* Printing: force white backgrounds, remove heavy shadows */
+@media print {
+  :root {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    background: #fff !important;
+    color: var(--ink) !important;
+  }
+
+  /* If you ever print the hero, keep it neutral */
+  .sectionHero {
+    background: #fff !important;
+    border: 1px solid #ddd !important;
+  }
+
+  .sectionHero h2,
+  .sectionHero .lead {
+    color: #000 !important;
+  }
+
+  .heroDivider {
+    background: #ddd !important;
+  }
+
+  /* Shadows: make consistent and light in print */
+  .shadow-sm,
+  .m10n-day {
+    box-shadow: none !important;
+  }
+
+  /* Keep your compact PDF spacing consistent */
+  .pdf-mode .card-body {
+    padding: 14px !important;
+  }
+  .pdf-mode .mb-4 {
+    margin-bottom: 12px !important;
+  }
+  .pdf-mode hr.my-4 {
+    margin: 12px 0 !important;
+  }
+
+  /* Month shell + grid spacing */
+  .m10n-shell {
+    background: var(--surface-2) !important;
+    border: 1px solid var(--border) !important;
+  }
+
+  .m10n-week,
+  .m10n-grid {
+    gap: 6px !important;
+  }
+
+  /* Day tile layout (match your general CSS) */
+  .m10n-day {
+    min-width: 0 !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(63, 42, 111, 0.18) !important;
+    background: #fff !important;
+  }
+
+  .m10n-outside {
+    background: rgba(255, 255, 255, 0.6) !important;
+    opacity: 0.7 !important;
+  }
+
+  .m10n-after {
+    background: var(--surface-2) !important;
+    opacity: 0.55 !important;
+  }
+
+  /* Month boundary tint stays visible */
+  /* .m10n-month2 {
+    background: #fbf9ff !important;
+  } */
+
+  .m10n-month2.m10n-inrange {
+    border-color: rgba(63, 42, 111, 0.28) !important;
+  }
+
+  .m10n-dayTop {
+    gap: 6px !important;
+  }
+
+  .m10n-badges {
+    gap: 4px !important;
+  }
+
+  .m10n-badges .badge {
+    white-space: nowrap !important;
+    font-size: 10px !important;
+    line-height: 1.1 !important;
+    padding: 5px 7px !important;
+  }
+
+  .m10n-greg {
+    opacity: 0.45 !important;
+    font-size: 13px !important;
+  }
+
+  .m10n-ramadan {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+  }
+
+  .m10n-ramadanNum {
+    font-weight: 800 !important;
+  }
+
+  .m10n-dayBody .text-muted {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    overflow: hidden !important;
+  }
+
+  table td,
+  table th {
+    word-break: break-word !important;
+  }
+
+  p {
+    font-size: 0.95rem !important;
+    line-height: 1.35 !important;
+  }
+}
